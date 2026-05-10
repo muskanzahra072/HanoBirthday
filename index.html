@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sharna!</title>
+    <style>
+        /* --- CSS STYLING --- */
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #dab0ff, #8b5cf6, #4c1d95); /* Violet Theme */
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Prevents whole page scrolling */
+        }
+
+        /* --- THE DOOR / WELCOME SCREEN --- */
+        #welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4c1d95, #6d28d9);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-out;
+        }
+
+        .welcome-text {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-family: 'Pacifico', cursive;
+            animation: bounce 2s infinite;
+        }
+
+        .enter-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: white;
+            color: #6d28d9;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            transition: transform 0.2s;
+        }
+        
+        .enter-btn:hover { transform: scale(1.1); }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        /* --- MAIN CONTENT (Hidden initially) --- */
+        #main-content {
+            display: none; /* Hidden until door opens */
+            height: 100vh;
+            width: 100%;
+            display: flex; /* Flex is set here but hidden via JS initially */
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            opacity: 0; /* Fade in effect */
+            transition: opacity 1.5s ease-in;
+        }
+
+        /* --- Animated Background Elements --- */
+        .background-element {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 10s infinite ease-in-out;
+            z-index: 0;
+            user-select: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* Positions */
+        .bg-1 { top: 10%; left: 10%; animation-duration: 8s; font-size: 3rem; } 
+        .bg-2 { top: 20%; right: 15%; animation-duration: 12s; font-size: 2.5rem; }
+        .bg-3 { bottom: 15%; left: 20%; animation-duration: 10s; font-size: 2.8rem; }
+        .bg-4 { bottom: 10%; right: 10%; animation-duration: 14s; font-size: 3rem; }
+        .bg-5 { top: 50%; left: 5%; animation-duration: 11s; font-size: 2rem; }
+        .bg-6 { top: 15%; left: 50%; animation-duration: 13s; font-size: 2.5rem; }
+        .bg-7 { bottom: 40%; right: 30%; animation-duration: 9s; font-size: 2.2rem; }
+        .bg-8 { top: 5%; right: 40%; animation-duration: 15s; font-size: 1.8rem; }
+        .bg-9 { bottom: 5%; left: 45%; animation-duration: 7s; font-size: 2.5rem; }
+        .bg-10 { top: 35%; left: -2%; animation-duration: 11s; font-size: 2rem; }
+        .bg-11 { top: 60%; right: 5%; animation-duration: 13s; font-size: 2.3rem; }
+        /* EVEN MORE EMOJIS */
+        .bg-12 { top: 80%; left: 10%; animation-duration: 9s; font-size: 2.5rem; }
+        .bg-13 { top: 2%; left: 80%; animation-duration: 14s; font-size: 2rem; }
+        .bg-14 { bottom: 30%; left: 5%; animation-duration: 10s; font-size: 1.8rem; }
+
+        /* --- The Main Card --- */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            z-index: 10;
+            position: relative;
+            border: 4px solid #fff;
+            /* Flex layout to manage height */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-height: 85vh; /* Prevents card from going off screen */
+        }
+
+        .illustration-circle {
+            width: 120px;
+            height: 120px;
+            background: #f3e8ff;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            overflow: hidden; 
+            border: 3px solid #8b5cf6;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+            flex-shrink: 0; /* Prevents circle from squishing */
+        }
+
+        .illustration-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #6d28d9;
+            font-size: 2.2rem;
+            margin: 0 0 5px;
+        }
+
+        p.subtitle {
+            color: #7c3aed;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- The Scrollable Message Area --- */
+        #personal-message {
+            display: none; /* Hidden initially */
+            width: 100%;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #ddd;
+            animation: fadeIn 0.8s ease;
+            
+            /* SCROLLING MAGIC HERE */
+            max-height: 200px; /* Limits height so it scrolls */
+            overflow-y: auto;  /* Adds scrollbar if text is too long */
+            padding-right: 5px; /* Space for scrollbar */
+        }
+
+        /* Custom Scrollbar Styling (Violet) */
+        #personal-message::-webkit-scrollbar {
+            width: 8px;
+        }
+        #personal-message::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 10px;
+        }
+        #personal-message::-webkit-scrollbar-thumb {
+            background: #c4b5fd; 
+            border-radius: 10px;
+        }
+        #personal-message::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6; 
+        }
+
+        .message-text {
+            color: #4b5563;
+            font-size: 1rem;
+            line-height: 1.6;
+            font-style: italic;
+            text-align: left; /* Better for reading long text */
+        }
+
+        .signature {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #6d28d9;
+            text-align: right;
+        }
+
+        .magic-btn {
+            background: linear-gradient(45deg, #8b5cf6, #d946ef);
+            border: none;
+            padding: 12px 25px;
+            color: white;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .magic-btn:hover { transform: scale(1.05); }
+
+    </style>
+</head>
+<body>
+
+    <audio id="birthday-audio" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="welcome-screen">
+        <div class="welcome-text">A special surprise for Hano... 🎁</div>
+        <button class="enter-btn" onclick="enterSite()">Tap to Open ✨</button>
+    </div>
+
+    <div id="main-content" style="display:none;"> <div class="background-element bg-1">🐈</div>
+        <div class="background-element bg-2">🌹</div>
+        <div class="background-element bg-3">🧁</div>
+        <div class="background-element bg-4">🍬</div>
+        <div class="background-element bg-5">🌹</div>
+        <div class="background-element bg-6">🐱</div>
+        <div class="background-element bg-7">🍭</div>
+        <div class="background-element bg-8">🐾</div>
+        <div class="background-element bg-9">🎂</div>
+        <div class="background-element bg-10">✨</div>
+        <div class="background-element bg-11">💖</div>
+        <div class="background-element bg-12">🎁</div>
+        <div class="background-element bg-13">🧸</div>
+        <div class="background-element bg-14">🍰</div>
+
+        <div class="card">
+            <div class="illustration-circle">
+                <img src="HB.jpeg" alt="Sharna's Photo">
+            </div>
+
+            <h1>Happy Birthday, Hano!</h1>
+            <p class="subtitle">Wishing you a day as sweet as you are!</p>
+
+            <button class="magic-btn" onclick="revealMessage()">Here is Something sweet ✨</button>
+
+            <div id="personal-message">
+                <p class="message-text">
+                    "Happy Birthday! I hope your day is filled with your favorite sweets and cakes, beautiful memories, and warm cuddles with your parents. <br><br>
+                     . May this year bring you healing, happiness, and the very best of everything.Accept this little wish card from me"
+                </p>
+                <p class="signature">- From Muskan Zahra</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FUNCTION 1: Enter the site (The Door)
+        function enterSite() {
+            // 1. Fade out welcome screen
+            var welcome = document.getElementById('welcome-screen');
+            welcome.style.opacity = '0';
+            
+            // 2. Play Audio (This works because the user CLICKED the button)
+            var audio = document.getElementById('birthday-audio');
+            audio.play().catch(function(error) {
+                console.log("Audio play failed: " + error);
+            });
+
+            // 3. Remove welcome screen and show main content
+            setTimeout(function() {
+                welcome.style.display = 'none';
+                
+                var main = document.getElementById('main-content');
+                main.style.display = 'flex'; // Turn on flex layout
+                
+                // Small delay to allow display:flex to apply before changing opacity
+                setTimeout(function() {
+                    main.style.opacity = '1';
+                }, 50);
+                
+            }, 1000); // Wait 1 second for fade out
+        }
+
+        // FUNCTION 2: Reveal the note
+        function revealMessage() {
+            var messageDiv = document.getElementById('personal-message');
+            var btn = document.querySelector('.magic-btn');
+
+            if (messageDiv.style.display === "none" || messageDiv.style.display === "") {
+                messageDiv.style.display = "block";
+                btn.innerText = "Close Note 💖";
+            } else {
+                messageDiv.style.display = "none";
+                btn.innerText = "Here is Something sweet ✨";
+            }
+        }
+    </script>
+</body>
+</html>
